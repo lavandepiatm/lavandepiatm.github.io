@@ -1,0 +1,40 @@
+/* antes e depois: fotos reais em cartões; nos pares, o botão troca o antes pelo depois */
+.galeria { position: relative; z-index: 1; background: var(--creme); color: var(--choco); padding: calc(120 * var(--su)) calc(40 * var(--su)) calc(40 * var(--su)); }
+.galeria__topo { max-width: 1180px; margin: 0 auto calc(40 * var(--su)); display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.galeria__titulo { font-weight: 800; font-stretch: 75%; font-size: calc(96 * var(--su)); line-height: 0.86; }
+.galeria__intro { max-width: 36ch; font-size: 17px; line-height: 1.5; color: #44536b; }
+.galeria__intro b { color: var(--azul); }
+.galeria__grade { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 18px; }
+.ad { margin: 0; min-width: 0; }
+.ad__fotos {
+  position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--cinza);
+  box-shadow: 0 12px 30px rgba(11, 37, 69, 0.14);
+}
+.ad__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad__img--depois { opacity: 0; transition: opacity 0.5s var(--ease-sai); }
+.ad.is-depois .ad__img--depois { opacity: 1; }
+.ad__chave {
+  position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: flex; padding: 4px; gap: 2px;
+  background: rgba(255, 255, 255, 0.92); border-radius: 999px; box-shadow: 0 6px 16px rgba(11, 37, 69, 0.2);
+}
+.ad__btn {
+  appearance: none; border: 0; border-radius: 999px; min-height: 40px; min-width: 78px; padding: 0 14px; cursor: pointer;
+  font: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--choco);
+  transition: background-color 0.25s, color 0.25s; -webkit-tap-highlight-color: transparent;
+}
+.ad__btn.is-ativo { background: var(--choco); color: #fff; }
+.ad__btn[data-lado='depois'].is-ativo { background: var(--verde); }
+.ad__btn:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.ad__titulo { margin-top: 14px; font-weight: 800; font-size: 17px; line-height: 1.2; }
+.ad__txt { margin-top: 4px; font-size: 15px; line-height: 1.4; color: #5b6b82; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .ad__btn:not(.is-ativo):hover { background: var(--cinza); }
+}
+@media (max-width: 760px) {
+  .galeria { padding: 80px 16px 24px; }
+  .galeria__titulo { font-size: 56px; }
+  .galeria__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ad__btn { min-width: 0; padding: 0 10px; font-size: 12px; min-height: 44px; }
+  .ad__titulo { font-size: 15px; }
+  .ad__txt { font-size: 13px; }
+}

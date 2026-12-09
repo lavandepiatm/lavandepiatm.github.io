@@ -1,0 +1,47 @@
+/* a porta da geladeira: chocolate, objetos presos por ímãs, o papel kraft com o texto */
+.mural {
+  position: relative; height: 185svh; min-height: 1250px;
+  /* marinho liso, com uma luz suave no meio para as fotos e o cartaz saltarem */
+  background: radial-gradient(ellipse 70% 50% at 60% 35%, #13305e 0%, var(--choco) 70%);
+}
+.obj { position: absolute; margin: 0; }
+.obj > img:first-child {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: calc(18 * var(--u));
+  box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+
+.obj--lista { left: 6%; top: 8%; width: calc(250 * var(--u)); }
+.obj--ingresso { left: 26%; top: 2%; width: calc(200 * var(--u)); }
+/* o texto acompanha a largura do cartão (cqw), no desktop e no celular */
+.kraft {
+  left: 52%; top: 8%; width: calc(560 * var(--u)); container-type: inline-size;
+  background: #fff; border-radius: calc(24 * var(--u)); padding: calc(52 * var(--u)) calc(48 * var(--u)) calc(56 * var(--u));
+  box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+.kraft__selo {
+  display: inline-block; background: var(--amarelo); color: var(--choco) !important; padding: 0.4em 0.8em; border-radius: 999px;
+  font-size: 3.6cqw; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--azul); margin-bottom: 4cqw;
+}
+.kraft__texto {
+  font-weight: 800; font-stretch: 75%; font-size: 10.6cqw; line-height: 0.95; letter-spacing: 0.005em; color: var(--choco);
+}
+.kraft__texto .l { display: block; white-space: nowrap; }
+.kraft__texto .kraft__azul { color: var(--vermelho); }
+.kraft__texto .kraft__azul:first-of-type { margin-top: 0.35em; }
+.kraft__texto .palavra { display: inline-block; white-space: nowrap; }
+.kraft__texto .letra { display: inline-block; }
+.obj--polaroide { left: 4%; top: 46%; width: calc(230 * var(--u)); }
+.obj--convite { left: 30%; top: 54%; width: calc(260 * var(--u)); }
+.obj--desenho { left: 68%; top: 60%; width: calc(280 * var(--u)); }
+
+/* celular: uma coluna. As fotos em volta, o cartão do texto à direita (a caixa desce pela beirada esquerda, sem
+   cobrir o texto); o fim fica livre para a caixa pousar na onda */
+@media (max-width: 760px) {
+  .mural { height: 205svh; min-height: 1400px; overflow-x: clip; }
+  .obj--ingresso { left: 4%; top: 2%; width: 44%; }
+  .obj--lista { left: 54%; top: 4%; width: 40%; }
+  .kraft { left: 30%; top: 16%; width: 66%; padding: 22px 18px 24px; }
+  .obj--polaroide { left: 4%; top: 44%; width: 44%; }
+  .obj--convite { left: 52%; top: 48%; width: 42%; }
+  .obj--desenho { left: 22%; top: 63%; width: 52%; }
+}

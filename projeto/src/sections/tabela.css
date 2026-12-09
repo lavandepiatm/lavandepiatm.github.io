@@ -1,0 +1,67 @@
+/* como funciona + tabela de preços: papel creme com a borda picotada, os passos em adesivo e o recibo preso por ímã */
+.tabela {
+  position: relative; z-index: 1; background: var(--creme); color: var(--choco);
+  padding: calc(130 * var(--su)) calc(40 * var(--su)) calc(110 * var(--su));
+}
+.tabela__grade { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: calc(64 * var(--su)); align-items: start; }
+.tabela__titulo {
+  display: flex; flex-direction: column; font-weight: 800; font-stretch: 75%; font-size: calc(96 * var(--su)); line-height: 0.84;
+}
+.tabela__titulo .palavra { display: inline-block; white-space: nowrap; }
+.tabela__titulo .letra { display: inline-block; }
+
+.passos { list-style: none; padding: 0; margin: calc(40 * var(--su)) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(22 * var(--su)); }
+.passo {
+  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px 26px; border-radius: 18px;
+  font-size: 16px; line-height: 1.45; font-weight: 500; color: #44536b; background: #fff; border: 1px solid var(--linha); border-top: 5px solid var(--azul); box-shadow: 0 10px 24px rgba(11, 31, 63, 0.1);
+}
+.passo:nth-child(2) { border-top-color: var(--vermelho); }
+.passo:nth-child(2) .passo__n { background: var(--vermelho); }
+.passo:nth-child(3) { border-top-color: var(--verde); }
+.passo:nth-child(3) .passo__n { background: var(--verde); }
+.passo:nth-child(4) { border-top-color: var(--amarelo); }
+.passo:nth-child(4) .passo__n { background: var(--amarelo); color: var(--choco); }
+.passo strong { font-weight: 800; font-stretch: 75%; font-size: 23px; line-height: 1.05; text-transform: uppercase; color: var(--choco); }
+.passo__n {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 8px;
+  background: var(--azul); color: #fff; font-weight: 800; font-size: 20px;
+}
+
+.recibo {
+  position: relative; background: #fff; padding: 40px 36px 34px; margin-top: 8px; border-radius: 22px;
+  border: 1px solid var(--linha); box-shadow: 0 18px 44px rgba(11, 37, 69, 0.12);
+}
+.recibo__titulo { font-weight: 800; font-stretch: 75%; font-size: 36px; letter-spacing: 0.01em; margin-bottom: 18px; }
+.recibo__lista { list-style: none; padding: 0; margin: 0; font-size: 17px; font-weight: 600; }
+.recibo__lista li { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.recibo__lista li:last-child { border-bottom: 0; }
+.recibo__lista i { flex: 1; }
+.recibo__lista b { font-weight: 800; font-size: 18px; white-space: nowrap; color: var(--azul); }
+.recibo__pe {
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linha); text-align: center;
+  font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #44536b;
+}
+.pilares {
+  list-style: none; padding: 0; margin: calc(72 * var(--su)) auto 0; max-width: 1180px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+.pilares li {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--linha); background: var(--rosa); border-radius: 999px;
+  padding: 11px 18px; font-weight: 700; font-size: 15px; color: var(--choco);
+}
+.pilares li::before { content: '✓'; color: var(--verde); font-weight: 800; }
+
+@media (max-width: 760px) {
+  .tabela { padding: 76px 16px 70px; }
+  .tabela__grade { grid-template-columns: 1fr; gap: 40px; }
+  .tabela__titulo { font-size: 56px; flex-direction: row; gap: 0.2em; }
+  .passos { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+  .passo { padding: 20px 18px; }
+  .recibo { padding: 46px 20px 34px; margin-top: 0; rotate: 1deg; }
+  .recibo__titulo { font-size: 32px; }
+  .recibo__lista { font-size: 16px; }
+  .recibo__lista b { font-size: 19px; }
+  .pilares { margin-top: 44px; }
+  .pilares li { font-size: 14px; padding: 9px 14px; }
+}
+.tabela__listra { position: absolute; left: 0; right: 0; top: 0; }

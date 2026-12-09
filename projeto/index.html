@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lavandepia TM · Lavagem técnica de tênis e peças</title>
+  <meta name="claude:search" content="Landing page animada da Lavandepia TM, lavandepia de tênis e peças do dia a dia. Uma caixa de tênis em 3D desce pela página, deixa uma faixa ondulada com a frase da marca e troca de arte a cada serviço; tem tabela de preços, como funciona e rodapé com física. Visual limpo e profissional em branco, marinho e azul, com cartões de foto e tabela de preços." />
+  <meta name="description" content="Lavagem técnica e higienização de tênis, bonés, mochilas, blusas, capacetes, jaquetas de motoboy e chinelos. Tênis a partir de R$ 30. Lavandepia TM, da Tamira: WhatsApp (11) 98598-8516." />
+  <meta name="theme-color" content="#efece6" />
+  <link rel="icon" href="/favicon.svg" />
+  
+  <style>
+    /* antes do CSS chegar: só o rosa da abertura (o canvas desenha por cima e tira este fundo) */
+    html, body { margin: 0; background: #efece6; }
+    .abertura { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; background: #efece6; }
+  </style>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-reduced');
+  </script>
+</head>
+<body>
+  <!-- @secao abertura -->
+  <!-- @secao lacre -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao mural -->
+    <!-- @secao sabores -->
+    <!-- @secao momentos -->
+    <!-- @secao galeria -->
+    <!-- @secao tabela -->
+    <!-- @secao pedir -->
+  </main>
+  <!-- @secao rodape -->
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
